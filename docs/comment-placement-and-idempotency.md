@@ -30,6 +30,14 @@ following Apex node.
 These placements are attachment behavior, not alternate brace or indentation
 styles.
 
+## Comment-only files
+
+A file that contains only comments has no Apex node for them to attach to, so
+`collect_comments` keeps them as dangling comments on the root node. `Root`
+prints them through `handle_dangling_comments`, which marks each one as printed,
+and ends the output with a newline like any other formatted file. The comments
+are kept in their authored order, with a blank line between them preserved.
+
 ## JavaDoc closing lines
 
 JavaDoc blocks (`/** ... */`) normalize a closing line that contains only stars
@@ -116,7 +124,8 @@ coverage.
 
 The JavaDoc fixture under `tests/comments/` covers star-only closing lines such
 as `**/`; `idempotency_comments` verifies that their normalized output is a
-fixed point.
+fixed point. `tests/comments/CommentsOnlyFile` covers a file made only of a
+line comment and a block comment.
 
 Three tests hold the stderr contract:
 `honored_ignore_directive_does_not_warn` asserts an applied marker stays
